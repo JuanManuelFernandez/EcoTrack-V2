@@ -1,0 +1,52 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+}
+
+.sup-title {
+  color: #65E4BD;
+}
+
+.main-title {
+  margin-top: 0;
+  color: #ffff;
+  margin-bottom: 0px;
+}
+
+.sub-title {
+  margin-top: 0;
+  color: #A1ADC2;
+}
+
+.new-expense-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #90EFC9;
+  color: #072B22;
+  border: none;
+  border-radius: 11px;
+  padding: 10px 16px;
+  min-height: 40px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.new-expense-button:hover {
+  background-color: #B0F7DB;
+}

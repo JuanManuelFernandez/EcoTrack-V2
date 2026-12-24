@@ -4,3 +4,12 @@
 
 # Plantilla de configuración sin credenciales reales.
 !.env.example
+
+# Dependencias y compilaciones de la web.
+node_modules/
+dist/
+dist-ssr/
+
+# Registros y archivos locales de macOS.
+*.log
+.DS_Store

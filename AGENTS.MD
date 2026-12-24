@@ -25,6 +25,8 @@ En la etapa inicial, el repositorio contiene documentación. Leer estos archivos
 
 - Priorizar la primera versión descrita en `DOCUMENTS.MD` y trabajar por etapas.
 - Comenzar por la web adaptable a móvil, siguiendo la interfaz aprobada.
+- Utilizar React con JavaScript y Vite para la web, y React Native para la aplicación móvil, conforme a la decisión del usuario. Expo es una propuesta todavía no incorporada.
+- El usuario quiere desarrollar las pantallas y funciones a mano para recuperar práctica. Preparar bases y ayudas concretas cuando las solicite, manteniendo una estructura sencilla y sin adelantar funcionalidades fuera de la tarea autorizada.
 - Mantener identificables las decisiones pendientes y las hipótesis de implementación.
 - PostgreSQL es la base prevista; su alojamiento y la integración todavía requieren definición.
 - Supabase y los proveedores mencionados en la planificación son opciones evaluadas, no dependencias ya adoptadas.

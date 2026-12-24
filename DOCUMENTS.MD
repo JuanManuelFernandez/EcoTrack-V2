@@ -2,7 +2,7 @@
 
 **Versión documental:** 0.1
 
-**Estado:** definición del producto y documentación inicial. Existe una vista previa visual aprobada; la aplicación todavía no está implementada.
+**Estado:** base inicial de la web preparada con React, JavaScript y Vite. Existe una vista previa visual aprobada; las pantallas y funciones del producto todavía deben implementarse.
 
 Este documento define qué es EcoTrack, sus funciones, el alcance de la primera versión y la interfaz que debe guiar su desarrollo. Las instrucciones para trabajar en el repositorio están en [AGENTS.MD](./AGENTS.MD).
 
@@ -33,6 +33,8 @@ El producto contempla una aplicación móvil y una página web. Ambas utilizan l
 | Detalle del ticket | La primera versión extrae comercio, fecha e importe total. |
 | Revisión | El usuario revisa y puede corregir los datos extraídos antes de guardar. |
 | Plataformas | Web y aplicación móvil, con cuenta y almacenamiento compartidos. |
+| Tecnología web | React con JavaScript y Vite. La navegación y las bibliotecas funcionales complementarias se definirán cuando sean necesarias. |
+| Tecnología móvil | React Native. El entorno de desarrollo y las plataformas de lanzamiento deben definirse al preparar la app. |
 | Carga en web | Registro manual o selección de una imagen del ticket. |
 | Carga en móvil | Registro manual, fotografía con la cámara o selección de una imagen. |
 | Análisis | Barras semanales y mensuales; tortas por categoría para semanas y meses. |
@@ -330,7 +332,41 @@ El uso de ARS, las fechas de 2026 y los importes de las vistas previas son datos
 5. **Aplicación móvil:** conectar los mismos servicios y reglas, adaptar navegación y formularios e incorporar cámara.
 6. **Validación del conjunto:** comprobar privacidad, cálculos y actualización entre plataformas, y pulir la experiencia.
 
-El framework web, la tecnología móvil y la posibilidad de compartir código se definirán antes de construir sus respectivas bases. La lógica compartida debe mantener las mismas reglas de categorías, importes y períodos.
+React con JavaScript y Vite es la tecnología elegida para la web; React Native es la elegida para la aplicación móvil. La lógica compartida debe mantener las mismas reglas de categorías, importes y períodos.
+
+### Base y desarrollo de la web
+
+La base utiliza la plantilla oficial de Vite para React con JavaScript. Incluye el montaje de React, un componente `App` inicial, estilos mínimos y la configuración de análisis de código de la plantilla. Las dependencias y sus versiones resueltas se registran en `package.json` y `package-lock.json`.
+
+El usuario desarrollará progresivamente las pantallas y funciones a mano para recuperar práctica. Las ayudas automáticas se limitarán al alcance solicitado en cada tarea. La preparación de la base no implica que el panel aprobado, los gráficos o las integraciones ya estén implementados.
+
+Los archivos de la web están en la raíz del repositorio y en `src/`. Las instrucciones completas de ejecución y la explicación de cada archivo se encuentran en [README.md](./README.md).
+
+| Comando | Uso |
+| --- | --- |
+| `npm install` | Instalar las dependencias al preparar una copia del proyecto. |
+| `npm run dev` | Iniciar Vite para desarrollar en el navegador. |
+| `npm run build` | Generar los archivos de producción en `dist/`. |
+| `npm run preview` | Revisar localmente una compilación existente. |
+| `npm run lint` | Revisar el código con Oxlint. |
+
+Vite proporciona el servidor de desarrollo y transforma y empaqueta JavaScript, JSX, CSS y recursos de la aplicación. React renderiza la interfaz en el navegador. La base actual no necesita variables de entorno; se documentarán cuando se añadan servicios que las requieran.
+
+### Desarrollo y pruebas de la aplicación móvil
+
+La app móvil puede probarse desde la computadora mediante un dispositivo virtual:
+
+- **Android:** un emulador configurado con Android Studio y las herramientas del SDK de Android.
+- **iOS:** un simulador configurado con Xcode en macOS.
+- **Dispositivo físico:** un teléfono con la aplicación de desarrollo instalada, para validar el comportamiento real y la cámara de los tickets.
+
+Expo es la propuesta de entorno para facilitar el desarrollo con React Native; todavía no se incorporó al repositorio. Si se adopta, Expo Go permite realizar pruebas iniciales compatibles con sus módulos incluidos. Para una app propia y las integraciones nativas que lo requieran se utilizará una compilación de desarrollo, cuya configuración se definirá al crear el proyecto móvil.
+
+Con el proyecto Expo y el dispositivo de desarrollo configurados, `npx expo start` inicia el servidor de desarrollo. Desde su terminal se puede abrir Android con `a`, iOS con `i` o utilizar el código QR para acceder desde un teléfono compatible. Los emuladores requieren sus herramientas nativas instaladas y configuradas; el acceso desde un teléfono depende del cliente y de la conectividad configurados.
+
+Las pruebas en simuladores y emuladores se complementan con un dispositivo real para la captura de tickets. El simulador de iOS no dispone de cámara. Ejecutar una vista web por sí sola no verifica el comportamiento nativo de Android o iOS.
+
+Referencias: [inicio de desarrollo con Expo](https://docs.expo.dev/get-started/start-developing/), [emulador de Android](https://docs.expo.dev/workflow/android-studio-emulator/), [simulador de iOS](https://docs.expo.dev/workflow/ios-simulator/) y [compilaciones de desarrollo](https://docs.expo.dev/develop/development-builds/introduction/).
 
 ## 11. Criterios de aceptación de la primera versión
 
@@ -354,8 +390,8 @@ El framework web, la tecnología móvil y la posibilidad de compartir código se
 
 | Tema | Qué falta definir |
 | --- | --- |
-| Tecnología web | Framework, herramientas de construcción y biblioteca de gráficos. |
-| Tecnología móvil | Framework y sistemas operativos de lanzamiento. |
+| Tecnología web | React, JavaScript y Vite confirmados. Definir navegación y biblioteca de gráficos cuando se aborden esas funciones. |
+| Tecnología móvil | React Native confirmado. Evaluar la propuesta de Expo y definir las versiones compatibles y los sistemas operativos de lanzamiento. |
 | Servicios compartidos | Proveedor PostgreSQL, API, autorización, almacenamiento y alojamiento web. Supabase es una opción evaluada. |
 | Autenticación | Proveedor, método de registro y políticas de sesión y recuperación. |
 | Lectura de tickets | Tecnología, precisión esperada, consumo y costo del procesamiento. |

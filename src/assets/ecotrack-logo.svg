@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="34" viewBox="0 0 32 34" fill="none">
+  <title>EcoTrack</title>
+  <rect width="32" height="34" rx="11" fill="#90EFC9"/>
+  <svg x="5" y="6" width="22" height="22" viewBox="0 0 24 24" fill="none">
+    <path d="M18.5 4.5c-7-.5-12 2-12 7.2a5.1 5.1 0 0 0 5.2 5.3c5.1 0 7.3-5.4 6.8-12.5Z" stroke="#072B22" stroke-width="1.6"/>
+    <path d="m5 20 9-10" stroke="#072B22" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</svg>
