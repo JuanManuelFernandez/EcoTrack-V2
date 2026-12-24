@@ -1,6 +1,7 @@
 import './App.css'
 import Sidebar from './Sidebar.jsx'
 import Dashboard from './Dashboard.jsx'
+import ExpensesBarChart from './ExpensesBarChart.jsx'
 import plusIcon from './assets/plus.svg'
 
 function App() {
@@ -21,6 +22,8 @@ function App() {
         </header>
 
         <Dashboard />
+
+        <ExpensesBarChart />
       </main>
     </div>
   )
