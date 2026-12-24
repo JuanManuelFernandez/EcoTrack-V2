@@ -1,5 +1,6 @@
 import './App.css'
 import Sidebar from './Sidebar.jsx'
+import Dashboard from './Dashboard.jsx'
 import plusIcon from './assets/plus.svg'
 
 function App() {
@@ -18,6 +19,8 @@ function App() {
           </div>
           <button className="new-expense-button"><img src={plusIcon} alt="Plus" />Nuevo gasto</button>
         </header>
+
+        <Dashboard />
       </main>
     </div>
   )
