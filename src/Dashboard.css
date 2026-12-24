@@ -2,6 +2,45 @@
     font-family: 'Manrope', sans-serif;
 }
 
+.dashboard-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0 16px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-group label {
+  color: #A1ADC2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-group select {
+  min-height: 40px;
+  padding: 8px 12px;
+  background-color: #171D28;
+  color: #F2F5FC;
+  border: 1px solid #2A3343;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.filter-group select:hover {
+    background-color: #19382F;
+    border-color: #65E4BD;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
 .summary-cards {
     display: flex;
     flex-wrap: wrap;
