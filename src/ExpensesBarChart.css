@@ -3,3 +3,66 @@
     justify-content: space-between;
     align-items: center;
 }
+
+.expenses-bar-chart-header h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.expenses-bar-chart-header span {
+    color: #A1ADC2;
+    font-size: 12px;
+}
+
+.expenses-bar-chart {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #171D28;
+  color: #F2F5FC;
+  border: 1px solid #2A3343;
+  border-radius: 18px;
+  font-family: 'Manrope', sans-serif;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 10px;
+}
+
+#btnWeek {
+  background-color: transparent;
+  color: #A1ADC2;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#btnWeek:hover {
+  background-color: #B0F7DB;
+}
+
+#btnMonth {
+  background-color: transparent;
+  color: #A1ADC2;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#btnMonth:hover {
+  background-color: #19382F;
+}
+
+.bar-chart-content {
+  height: 280px;
+  margin-top: 20px;
+  min-width: 0;
+}
