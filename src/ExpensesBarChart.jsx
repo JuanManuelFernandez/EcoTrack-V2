@@ -9,6 +9,21 @@ import {
 } from 'recharts';
 import './ExpensesBarChart.css';
 
+function BarChartTooltip({ active, payload, label }) {
+  if (!active || !payload?.length) {
+    return null;
+  }
+
+  const amount = Number(payload[0].value).toLocaleString('es-AR');
+
+  return (
+    <div className="bar-chart-tooltip">
+      <p className="bar-chart-tooltip-label">{label}</p>
+      <p className="bar-chart-tooltip-value">Gastos : $ {amount}</p>
+    </div>
+  );
+}
+
 function ExpensesBarChart({ data = [] }) {
   return (
     <section className="expenses-bar-chart">
@@ -35,35 +50,21 @@ function ExpensesBarChart({ data = [] }) {
             data={data}
             margin={{ top: 16, right: 8, left: 0, bottom: 0 }}
           >
-            <CartesianGrid vertical={false} stroke="#2A3343" />
+            <CartesianGrid vertical={false} />
 
-            <XAxis
-              dataKey="semana"
-              stroke="#A1ADC2"
-              fontSize={11}
-            />
+            <XAxis dataKey="semana" />
 
             <YAxis
-              stroke="#A1ADC2"
-              fontSize={11}
-              tickFormatter={(value) => value === 0 ? '0' : `${value / 1000}k`}
+              tickFormatter={(value) =>
+                value === 0 ? '0' : `${value / 1000}k`
+              }
             />
 
-            <Tooltip
-              contentStyle={{
-                backgroundColor: '#111722',
-                border: '1px solid #2A3343',
-                color: '#F2F5FC',
-              }}
-              formatter={(value) => [
-                `$ ${Number(value).toLocaleString('es-AR')}`,
-                'Gastos',
-              ]}
-            />
+            <Tooltip cursor={false} content={<BarChartTooltip />} />
 
             <Bar
               dataKey="total"
-              fill="#65E4BD"
+              activeBar
               radius={[4, 4, 0, 0]}
               maxBarSize={60}
             />

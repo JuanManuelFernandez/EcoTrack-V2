@@ -2,7 +2,7 @@
 
 **Versión documental:** 0.1
 
-**Estado:** base inicial de la web preparada con React, JavaScript y Vite. Existe una vista previa visual aprobada; las pantallas y funciones del producto todavía deben implementarse.
+**Estado:** prototipo web en desarrollo con React, JavaScript y Vite. La interfaz incluye sidebar, tarjetas, filtros visuales y gráficos con datos de ejemplo. El registro de gastos, las cuentas y la persistencia compartida están pendientes.
 
 Este documento define qué es EcoTrack, sus funciones, el alcance de la primera versión y la interfaz que debe guiar su desarrollo. Las instrucciones para trabajar en el repositorio están en [AGENTS.MD](./AGENTS.MD).
 
@@ -33,9 +33,10 @@ El producto contempla una aplicación móvil y una página web. Ambas utilizan l
 | Detalle del ticket | La primera versión extrae comercio, fecha e importe total. |
 | Revisión | El usuario revisa y puede corregir los datos extraídos antes de guardar. |
 | Plataformas | Web y aplicación móvil, con cuenta y almacenamiento compartidos. |
-| Tecnología web | React con JavaScript y Vite. La navegación y las bibliotecas funcionales complementarias se definirán cuando sean necesarias. |
+| Tecnología web | React con JavaScript y Vite. Recharts para los gráficos del prototipo web. La navegación y las demás bibliotecas se definirán cuando sean necesarias. |
 | Tecnología móvil | React Native. El entorno de desarrollo y las plataformas de lanzamiento deben definirse al preparar la app. |
 | Carga en web | Registro manual o selección de una imagen del ticket. |
+| Persistencia de pruebas | Al implementar la carga de gastos, se utilizará `localStorage` para probar el flujo web completo antes de integrar la base de datos. |
 | Carga en móvil | Registro manual, fotografía con la cámara o selección de una imagen. |
 | Análisis | Barras semanales y mensuales; tortas por categoría para semanas y meses. |
 | Diseño | Propuesta moderna aprobada, con tonos neutros y acentos menta. |
@@ -214,7 +215,19 @@ La sincronización requiere que ambas interfaces guarden y consulten los mismos 
 - Se definirá si las pantallas abiertas reciben cambios en tiempo real o mediante otra estrategia de actualización.
 - El funcionamiento sin conexión y la edición simultánea requieren decisiones adicionales y quedan fuera del alcance inicial.
 
-Durante la fase de prototipo se pueden usar datos de ejemplo o almacenamiento local del navegador, identificados como tales. La persistencia compartida y el acceso entre dispositivos deberán integrarse para completar el producto.
+### Persistencia provisional para probar el flujo web
+
+**Decisión confirmada:** al implementar la carga de gastos, los registros se guardarán en `localStorage`. Esta etapa permitirá probar la creación, consulta, edición y eliminación de gastos, conservarlos al recargar la página y comprobar su efecto en tarjetas, historial y gráficos.
+
+**Estado:** decisión acordada; la persistencia local se implementará cuando se desarrolle la carga de gastos. Los gráficos actuales utilizan datos de ejemplo.
+
+- La lectura y escritura se concentrarán en una capa de almacenamiento, separada de los componentes de la interfaz.
+- Las tarjetas, el historial y los gráficos utilizarán la misma lista de gastos guardados.
+- Los registros de prueba permanecerán en el navegador y origen donde se carguen. La sincronización entre dispositivos forma parte de la integración posterior con los servicios compartidos.
+- Al integrar la base de datos PostgreSQL, se sustituirá el acceso a `localStorage` por el servicio de datos correspondiente, conservando la interfaz y las reglas de cálculo.
+- El tratamiento de los gastos locales existentes durante ese cambio se definirá al preparar la integración.
+
+La persistencia compartida y el acceso entre dispositivos deberán integrarse para completar el producto.
 
 ### Modelo de datos conceptual
 
@@ -326,8 +339,8 @@ El uso de ARS, las fechas de 2026 y los importes de las vistas previas son datos
 ## 10. Etapas de trabajo
 
 1. **Documentación inicial:** registrar producto, alcance, diseño y reglas de colaboración.
-2. **Base web:** implementar la distribución aprobada y validar carga manual, historial y gráficos con datos de ejemplo.
-3. **Servicios compartidos:** integrar cuentas, autorización y persistencia PostgreSQL, sustituyendo los datos de demostración.
+2. **Base web:** implementar la distribución aprobada y los gráficos con datos de ejemplo. Al desarrollar la carga manual, guardar los gastos en `localStorage` y validar el flujo completo con tarjetas, historial y gráficos alimentados por esos registros.
+3. **Servicios compartidos:** integrar cuentas, autorización y persistencia PostgreSQL, sustituyendo la capa provisional de almacenamiento local por el servicio compartido.
 4. **Tickets:** validar e integrar selección de imágenes, extracción y revisión. Realizar una prueba temprana con tickets de distintas calidades antes de consolidar la solución de lectura.
 5. **Aplicación móvil:** conectar los mismos servicios y reglas, adaptar navegación y formularios e incorporar cámara.
 6. **Validación del conjunto:** comprobar privacidad, cálculos y actualización entre plataformas, y pulir la experiencia.
@@ -339,6 +352,8 @@ React con JavaScript y Vite es la tecnología elegida para la web; React Native 
 La base utiliza la plantilla oficial de Vite para React con JavaScript. Incluye el montaje de React, un componente `App` inicial, estilos mínimos y la configuración de análisis de código de la plantilla. Las dependencias y sus versiones resueltas se registran en `package.json` y `package-lock.json`.
 
 El usuario desarrollará progresivamente las pantallas y funciones a mano para recuperar práctica. Las ayudas automáticas se limitarán al alcance solicitado en cada tarea. La preparación de la base no implica que el panel aprobado, los gráficos o las integraciones ya estén implementados.
+
+Los estilos visuales de cada componente se definen en su archivo `.css` correspondiente, incluidos los colores, tipografías, leyendas y tooltips de los gráficos. Los archivos JSX conservan la estructura, la lógica y la configuración geométrica que necesita Recharts para dibujar, como los márgenes internos, radios y dimensiones del gráfico.
 
 Los archivos de la web están en la raíz del repositorio y en `src/`. Las instrucciones completas de ejecución y la explicación de cada archivo se encuentran en [README.md](./README.md).
 
@@ -390,7 +405,7 @@ Referencias: [inicio de desarrollo con Expo](https://docs.expo.dev/get-started/s
 
 | Tema | Qué falta definir |
 | --- | --- |
-| Tecnología web | React, JavaScript y Vite confirmados. Definir navegación y biblioteca de gráficos cuando se aborden esas funciones. |
+| Tecnología web | React, JavaScript, Vite y Recharts confirmados. Definir la navegación cuando se aborde esa función. |
 | Tecnología móvil | React Native confirmado. Evaluar la propuesta de Expo y definir las versiones compatibles y los sistemas operativos de lanzamiento. |
 | Servicios compartidos | Proveedor PostgreSQL, API, autorización, almacenamiento y alojamiento web. Supabase es una opción evaluada. |
 | Autenticación | Proveedor, método de registro y políticas de sesión y recuperación. |

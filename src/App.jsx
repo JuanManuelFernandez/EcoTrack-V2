@@ -2,7 +2,8 @@ import './App.css'
 import Sidebar from './Sidebar.jsx'
 import Dashboard from './Dashboard.jsx'
 import ExpensesBarChart from './ExpensesBarChart.jsx'
-import { gastosPorSemana } from './mockDashboard.js'
+import ExpensesPieChart from './ExpensesPieChart.jsx'
+import { gastosPorSemana, gastosPorCategoria } from './mockDashboard.js'
 import plusIcon from './assets/plus.svg'
 
 function App() {
@@ -24,7 +25,10 @@ function App() {
 
         <Dashboard />
 
-        <ExpensesBarChart data={gastosPorSemana} />
+        <div className="dashboard-charts">
+          <ExpensesBarChart data={gastosPorSemana} />
+          <ExpensesPieChart data={gastosPorCategoria} />
+        </div>
       </main>
     </div>
   )

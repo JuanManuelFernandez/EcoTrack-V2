@@ -2,7 +2,7 @@
 
 Base de la web de EcoTrack, creada con **React, JavaScript y Vite**. Las pantallas y funciones se construirán progresivamente a mano, siguiendo [DOCUMENTS.MD](./DOCUMENTS.MD).
 
-El proyecto utiliza la plantilla oficial `react` de Vite, con un componente inicial sencillo y estilos mínimos. El panel aprobado, los gastos, los gráficos, las cuentas, los tickets y la conexión a la base de datos todavía deben implementarse.
+La interfaz incluye sidebar, tarjetas de resumen, filtros visuales y gráficos con datos de ejemplo. Al desarrollar la carga de gastos, se usará `localStorage` para probar el flujo completo; después se integrará la base de datos compartida. El registro de gastos, las cuentas, los tickets y la persistencia todavía están pendientes.
 
 ## Requisitos
 

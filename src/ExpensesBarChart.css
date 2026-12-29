@@ -15,7 +15,7 @@
 }
 
 .expenses-bar-chart {
-  margin-top: 20px;
+  min-width: 0;
   padding: 20px;
   background-color: #171D28;
   color: #F2F5FC;
@@ -65,4 +65,48 @@
   height: 280px;
   margin-top: 20px;
   min-width: 0;
+}
+
+/* Elementos SVG generados por Recharts. */
+.expenses-bar-chart .recharts-cartesian-grid line {
+  stroke: #2A3343;
+}
+
+.expenses-bar-chart .recharts-cartesian-axis line {
+  stroke: #A1ADC2;
+}
+
+/* Recharts aplica el color de las etiquetas en línea. */
+.expenses-bar-chart .recharts-cartesian-axis-tick-value {
+  fill: #A1ADC2 !important;
+  font-size: 11px;
+}
+
+.expenses-bar-chart .recharts-bar-rectangle .recharts-rectangle,
+.expenses-bar-chart .recharts-active-bar .recharts-rectangle,
+.expenses-bar-chart .recharts-inactive-bar .recharts-rectangle {
+  fill: #65E4BD;
+}
+
+.expenses-bar-chart .recharts-active-bar .recharts-rectangle {
+  stroke: #B7F6D9;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.bar-chart-tooltip {
+  padding: 10px;
+  background-color: #111722;
+  color: #F2F5FC;
+  border: 1px solid #2A3343;
+  white-space: nowrap;
+}
+
+.bar-chart-tooltip-label {
+  margin: 0;
+}
+
+.bar-chart-tooltip-value {
+  margin: 4px 0;
+  color: #65E4BD;
 }
