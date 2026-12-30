@@ -2,7 +2,7 @@
 
 Base de la web de EcoTrack, creada con **React, JavaScript y Vite**. Las pantallas y funciones se construirán progresivamente a mano, siguiendo [DOCUMENTS.MD](./DOCUMENTS.MD).
 
-La interfaz incluye sidebar, tarjetas de resumen, filtros visuales y gráficos con datos de ejemplo. Al desarrollar la carga de gastos, se usará `localStorage` para probar el flujo completo; después se integrará la base de datos compartida. El registro de gastos, las cuentas, los tickets y la persistencia todavía están pendientes.
+La interfaz incluye sidebar, tarjetas de resumen, filtros visuales y gráficos con datos de ejemplo. La carga manual guarda gastos en `localStorage`; el listado debajo de los gráficos los muestra al guardar y al recargar la página. Los filtros del historial, la edición y eliminación, y la conexión de los registros guardados con las tarjetas y los gráficos están pendientes, al igual que las cuentas, los tickets y la base de datos compartida.
 
 ## Requisitos
 

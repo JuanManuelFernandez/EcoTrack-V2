@@ -2,7 +2,7 @@
 
 **Versión documental:** 0.1
 
-**Estado:** prototipo web en desarrollo con React, JavaScript y Vite. La interfaz incluye sidebar, tarjetas, filtros visuales y gráficos con datos de ejemplo. El registro de gastos, las cuentas y la persistencia compartida están pendientes.
+**Estado:** prototipo web en desarrollo con React, JavaScript y Vite. La carga manual guarda gastos en `localStorage` y un listado permite consultarlos, incluso después de recargar la página. La interfaz incluye sidebar, tarjetas, filtros visuales y gráficos con datos de ejemplo; los filtros del historial, la edición y eliminación, y la conexión de los registros al resumen y los gráficos están pendientes, al igual que las cuentas y la persistencia compartida.
 
 Este documento define qué es EcoTrack, sus funciones, el alcance de la primera versión y la interfaz que debe guiar su desarrollo. Las instrucciones para trabajar en el repositorio están en [AGENTS.MD](./AGENTS.MD).
 
@@ -36,7 +36,7 @@ El producto contempla una aplicación móvil y una página web. Ambas utilizan l
 | Tecnología web | React con JavaScript y Vite. Recharts para los gráficos del prototipo web. La navegación y las demás bibliotecas se definirán cuando sean necesarias. |
 | Tecnología móvil | React Native. El entorno de desarrollo y las plataformas de lanzamiento deben definirse al preparar la app. |
 | Carga en web | Registro manual o selección de una imagen del ticket. |
-| Persistencia de pruebas | Al implementar la carga de gastos, se utilizará `localStorage` para probar el flujo web completo antes de integrar la base de datos. |
+| Persistencia de pruebas | La carga manual guarda gastos en `localStorage` para validar el flujo web antes de integrar la base de datos. |
 | Carga en móvil | Registro manual, fotografía con la cámara o selección de una imagen. |
 | Análisis | Barras semanales y mensuales; tortas por categoría para semanas y meses. |
 | Diseño | Propuesta moderna aprobada, con tonos neutros y acentos menta. |
@@ -134,11 +134,13 @@ Las imágenes deben validarse antes de procesarlas. Los formatos admitidos, el t
 - Ropa y compras personales.
 - Otros.
 
-La categoría se elige manualmente y se aplica al importe completo. Su significado y nombre deben ser consistentes entre formularios, historial y gráficos de ambas plataformas.
+La categoría se elige manualmente y se aplica al importe completo. Su significado y nombre deben ser consistentes entre formularios, historial y gráficos de ambas plataformas. En la web actual, el formulario y el listado comparten los identificadores y nombres definidos en `src/expenseCategories.js`.
 
 ### 5.4. Historial, edición y eliminación
 
 El historial muestra los gastos del usuario con su descripción, categoría, fecha e importe. Debe permitir seleccionar el período y filtrar por categoría.
+
+**Estado actual:** debajo de los gráficos se muestran todos los gastos guardados en este navegador, con las últimas incorporaciones primero y la nota cuando exista. El listado se actualiza al guardar y se recupera al recargar la página. Incluye un contador, un mensaje cuando todavía no hay registros y otro si falla su lectura. Los filtros, la edición y la eliminación están pendientes.
 
 Desde el historial se puede abrir un gasto para editar sus datos o eliminarlo. Cualquier cambio confirmado debe reflejarse en los totales y gráficos de los períodos afectados y quedar disponible en la otra plataforma.
 
@@ -219,7 +221,7 @@ La sincronización requiere que ambas interfaces guarden y consulten los mismos 
 
 **Decisión confirmada:** al implementar la carga de gastos, los registros se guardarán en `localStorage`. Esta etapa permitirá probar la creación, consulta, edición y eliminación de gastos, conservarlos al recargar la página y comprobar su efecto en tarjetas, historial y gráficos.
 
-**Estado:** decisión acordada; la persistencia local se implementará cuando se desarrolle la carga de gastos. Los gráficos actuales utilizan datos de ejemplo.
+**Estado:** la creación manual, la lectura inicial, el guardado en `localStorage` y el listado de gastos están implementados. El formulario valida sus campos, confirma el guardado y conserva el borrador si falla la escritura. El listado utiliza los registros reales y muestra sus importes con dos decimales y sus fechas sin conversiones de zona horaria. Los filtros del historial, la edición y eliminación, y la conexión de los gastos guardados a tarjetas y gráficos están pendientes; los gráficos actuales utilizan datos de ejemplo.
 
 - La lectura y escritura se concentrarán en una capa de almacenamiento, separada de los componentes de la interfaz.
 - Las tarjetas, el historial y los gráficos utilizarán la misma lista de gastos guardados.
@@ -228,6 +230,23 @@ La sincronización requiere que ambas interfaces guarden y consulten los mismos 
 - El tratamiento de los gastos locales existentes durante ese cambio se definirá al preparar la integración.
 
 La persistencia compartida y el acceso entre dispositivos deberán integrarse para completar el producto.
+
+### Formato del gasto local
+
+La clave `ecotrack.expense.v1` contiene una lista JSON de gastos individuales con estos campos:
+
+| Campo | Contenido |
+| --- | --- |
+| `id` | Identificador UUID del registro. |
+| `description` | Comercio o descripción, sin espacios sobrantes en los extremos. |
+| `amountInCents` | Importe positivo en centavos enteros seguros para JavaScript. Por ejemplo, 1234,56 se guarda como `123456`. |
+| `date` | Fecha elegida para el gasto, en formato `YYYY-MM-DD`. |
+| `category` | Identificador de la categoría seleccionada, como `supermercado`. |
+| `note` | Nota opcional; se guarda una cadena vacía cuando no se completa. |
+| `origin` | `manual` para los registros creados desde este formulario. |
+| `createdAt` | Momento de creación del registro, en formato ISO. |
+
+El importe se convierte a centavos antes de guardar. La fecha del gasto se conserva como fecha de calendario y la creación se registra por separado. El guardado exitoso actualiza el estado de React y cierra el formulario; los errores de lectura o escritura se informan sin sobrescribir registros existentes con una lista vacía.
 
 ### Modelo de datos conceptual
 

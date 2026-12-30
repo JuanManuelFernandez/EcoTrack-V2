@@ -3,22 +3,76 @@ import './App.css'
 import Sidebar from './Sidebar.jsx'
 import Dashboard from './Dashboard.jsx'
 import ExpenseForm from './ExpenseForm.jsx'
+import ExpenseList from './ExpenseList.jsx'
 import ExpensesBarChart from './ExpensesBarChart.jsx'
 import ExpensesPieChart from './ExpensesPieChart.jsx'
 import { gastosPorSemana, gastosPorCategoria } from './mockDashboard.js'
+import { loadExpenses, saveExpenses } from './expenseStorage.js'
 import plusIcon from './assets/plus.svg'
+
+function loadInitialExpenseState() {
+  try {
+    return {
+      expenses: loadExpenses(),
+      storageReady: true,
+      storageError: '',
+      storageMessage: '',
+    }
+  } catch {
+    return {
+      expenses: [],
+      storageReady: false,
+      storageError: 'No pudimos recuperar los gastos guardados.',
+      storageMessage: '',
+    }
+  }
+}
 
 function App() {
   const [isExpenseFormOpen, setIsExpenseFormOpen] = useState(false)
+  const [expenseState, setExpenseState] = useState(loadInitialExpenseState)
+  const { expenses, storageReady, storageError, storageMessage } = expenseState
   const newExpenseButtonRef = useRef(null)
 
   function openExpenseForm() {
+    setExpenseState((currentState) => ({
+      ...currentState,
+      storageError: currentState.storageReady ? '' : currentState.storageError,
+      storageMessage: '',
+    }))
     setIsExpenseFormOpen(true)
   }
 
   function closeExpenseForm() {
     setIsExpenseFormOpen(false)
     newExpenseButtonRef.current?.focus()
+  }
+
+  function handleSaveExpense(expense) {
+    if (!storageReady) {
+      return false
+    }
+
+    const updatedExpenses = [expense, ...expenses]
+
+    try {
+      saveExpenses(updatedExpenses)
+      setExpenseState({
+        expenses: updatedExpenses,
+        storageReady: true,
+        storageError: '',
+        storageMessage: 'Gasto guardado.',
+      })
+      closeExpenseForm()
+      return true
+    } catch {
+      setExpenseState((currentState) => ({
+        ...currentState,
+        storageError: 'No pudimos guardar el gasto. Intentá nuevamente.',
+        storageMessage: '',
+      }))
+      return false
+    }
   }
 
   return (
@@ -45,8 +99,23 @@ function App() {
           </button>
         </header>
 
+        {storageError && (
+          <p className="expense-storage-error" role="alert">
+            {storageError}
+          </p>
+        )}
+
+        {storageMessage && (
+          <p className="expense-storage-success" role="status">
+            {storageMessage}
+          </p>
+        )}
+
         {isExpenseFormOpen && (
-          <ExpenseForm onCancel={closeExpenseForm} />
+          <ExpenseForm
+            onCancel={closeExpenseForm}
+            onSave={handleSaveExpense}
+          />
         )}
 
         <Dashboard />
@@ -55,6 +124,8 @@ function App() {
           <ExpensesBarChart data={gastosPorSemana} />
           <ExpensesPieChart data={gastosPorCategoria} />
         </div>
+
+        <ExpenseList expenses={expenses} isReady={storageReady} />
       </main>
     </div>
   )

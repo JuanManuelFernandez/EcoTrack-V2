@@ -1,0 +1,192 @@
+.expense-list {
+  --category-color: #8499B8;
+
+  min-width: 0;
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #171D28;
+  color: #F2F5FC;
+  border: 1px solid #2A3343;
+  border-radius: 18px;
+  font-family: 'Manrope', sans-serif;
+}
+
+.expense-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.expense-list-header h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.expense-list-header p {
+  margin: 0;
+  color: #A1ADC2;
+  font-size: 12px;
+}
+
+.expense-list-count {
+  padding: 6px 10px;
+  background-color: #111722;
+  color: #A1ADC2;
+  border: 1px solid #2A3343;
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.expense-list-empty {
+  margin: 20px 0 0;
+  padding: 28px 12px;
+  background-color: #111722;
+  color: #A1ADC2;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.expense-list-table-wrapper {
+  min-width: 0;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.expense-list-table-wrapper:focus-visible {
+  outline: 2px solid #65E4BD;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.expense-list-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.expense-list-table th {
+  padding: 12px;
+  color: #A1ADC2;
+  border-bottom: 1px solid #2A3343;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.expense-list-table th:first-child {
+  width: 40%;
+}
+
+.expense-list-table td {
+  padding: 12px;
+  border-bottom: 1px solid #2A3343;
+  vertical-align: middle;
+}
+
+.expense-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.expense-list-table tbody tr:hover {
+  background-color: #1B2431;
+}
+
+.expense-list-description-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.expense-list-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background-color: #111722;
+  background-image: url('./assets/mis-gastos.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+  border-radius: 10px;
+}
+
+.expense-list-text {
+  min-width: 0;
+}
+
+.expense-list-description {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.expense-list-note {
+  display: block;
+  margin-top: 4px;
+  color: #A1ADC2;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.expense-list-category {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 8px;
+  background-color: color-mix(in srgb, var(--category-color) 14%, #171D28);
+  color: var(--category-color);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.expense-list-date {
+  color: #A1ADC2;
+  white-space: nowrap;
+}
+
+.expense-list-table .expense-list-amount {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-list-table td.expense-list-amount {
+  font-weight: 800;
+}
+
+.expense-list [data-category="supermercado"] {
+  --category-color: #65E4BD;
+}
+
+.expense-list [data-category="comidas"],
+.expense-list [data-category="educacion"] {
+  --category-color: #F2C673;
+}
+
+.expense-list [data-category="transporte"],
+.expense-list [data-category="servicios"] {
+  --category-color: #7DA9FF;
+}
+
+.expense-list [data-category="suscripciones"],
+.expense-list [data-category="entretenimiento"],
+.expense-list [data-category="ropa-compras"] {
+  --category-color: #B094FF;
+}
+
+.expense-list [data-category="salud"] {
+  --category-color: #F598B0;
+}
+
+@media (max-width: 640px) {
+  .expense-list {
+    padding: 16px;
+  }
+}
